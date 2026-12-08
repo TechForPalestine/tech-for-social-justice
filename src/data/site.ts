@@ -4,7 +4,6 @@ export const org = {
   name: "Tech for Social Justice",
   email: "techforsocialjustice@protonmail.com",
   phone: { display: "+32 485 456738", href: "tel:+32485456738" },
-  // TODO(legal): Belgian law requires the full registered office address here.
   city: "Ghent, Belgium",
   legal: [
     "Tech for Social Justice is a Belgian non-profit association (vzw), founded in Ghent in October 2025.",
@@ -128,7 +127,6 @@ export const paths = [
   },
 ] as const;
 
-// TODO(launch): confirm these details with Maecenata before going live.
 export const maecenata = {
   rows: [
     { term: "Account holder", value: "Maecenata Stiftung" },
