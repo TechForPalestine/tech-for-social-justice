@@ -1,9 +1,12 @@
 // Cloudflare Workers config: serve the static Astro build from dist/.
-// Having this file stops Wrangler's Astro auto-setup, which this static site doesn't need.
+// worker.ts runs first only to redirect www.* to the bare domain.
 {
   "name": "tech-for-social-justice",
+  "main": "worker.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
   }
 }
