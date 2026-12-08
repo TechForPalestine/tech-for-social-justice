@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import NotNeutral from "../components/NotNeutral.astro";
+import Work from "../components/Work.astro";
+import Focus from "../components/Focus.astro";
+import Join from "../components/Join.astro";
+import Donate from "../components/Donate.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { org } from "../data/site";
+---
+
+<Base title={`${org.name}: ethical technology, for everyone it touches`} description={org.description}>
+  <SiteHeader slot="header" />
+  <Hero />
+  <NotNeutral />
+  <Work />
+  <Focus />
+  <Join />
+  <Donate />
+  <SiteFooter slot="footer" />
+</Base>

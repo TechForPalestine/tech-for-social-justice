@@ -1,0 +1,73 @@
+---
+import { mailto, paths } from "../data/site";
+---
+
+<section id="join" class="join" aria-labelledby="join-title">
+  <div class="wrap">
+    <h2 id="join-title">Change comes from the people closest to it</h2>
+    <p class="lede">
+      A community that already knows what it is facing. A group halfway through building the tool.
+      An engineer who can see what a system is really doing and nowhere to take it. We back those
+      people with mentoring, evidence, training and funding where we can, because that is where
+      change actually holds.
+    </p>
+
+    <ul class="grid grid-3">
+      {
+        paths.map((p) => (
+          <li class="card">
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+            <a class="text-link" href={mailto(p.subject)}>
+              {p.cta}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .join {
+    padding-block: var(--section-y);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    max-width: 680px;
+    margin-bottom: 24px;
+  }
+
+  .lede {
+    max-width: 670px;
+    margin-bottom: clamp(40px, 5vw, 56px);
+  }
+
+  .grid {
+    gap: clamp(16px, 2vw, 24px);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(24px, 3vw, 34px);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+    line-height: 1.3;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  p {
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    flex-grow: 1;
+  }
+</style>

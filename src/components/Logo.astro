@@ -1,0 +1,77 @@
+---
+// Mark + two-line wordmark. The wordmark is real text; the mark is decorative.
+---
+
+<a href="#top" class="logo" aria-label="Tech for Social Justice, back to top">
+  <svg
+    width="44"
+    height="40"
+    viewBox="0 0 48 44"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.4"
+    stroke-linejoin="round"
+    stroke-linecap="square"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d="M23 7v7M8 15L41 8M8 15L2 35h12zM41 8l-6 20h12zM31 35h14"></path>
+  </svg>
+  <span class="wordmark" aria-hidden="true">
+    <span class="top">TECH FOR</span>
+    <span class="bottom">SOCIAL JUSTICE</span>
+  </span>
+</a>
+
+<style>
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .logo:hover {
+    color: var(--ink);
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+
+  .top {
+    font-size: 13px;
+    letter-spacing: 0.19em;
+    font-weight: 400;
+  }
+
+  .bottom {
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    font-weight: 700;
+  }
+
+  /* Smallest phones: keep the wordmark on its two designed lines. */
+  @media (max-width: 399px) {
+    .logo {
+      gap: 10px;
+    }
+
+    svg {
+      width: 34px;
+      height: 31px;
+    }
+
+    .top {
+      font-size: 11px;
+    }
+
+    .bottom {
+      font-size: 15.5px;
+    }
+  }
+</style>

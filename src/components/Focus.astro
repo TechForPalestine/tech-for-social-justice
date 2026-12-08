@@ -1,0 +1,99 @@
+---
+import Icon from "./Icon.astro";
+import { audiences, issues } from "../data/site";
+---
+
+<section id="focus" class="focus" aria-labelledby="focus-title">
+  <div class="wrap">
+    <h2 id="focus-title">The issues we work on</h2>
+    <ul class="issues">
+      {issues.map((issue) => <li>{issue}</li>)}
+    </ul>
+
+    <ul class="audiences grid-3">
+      {
+        audiences.map((a) => (
+          <li>
+            <span class="badge">
+              <Icon name={a.icon} size={26} />
+            </span>
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .focus {
+    background: var(--surface-sunk);
+    padding-block: var(--section-y-tight);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.2;
+    max-width: 700px;
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .issues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .issues li {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 12px 22px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .audiences {
+    gap: 48px;
+    margin-top: clamp(56px, 6vw, 72px);
+  }
+
+  .audiences li {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    border-radius: var(--radius);
+    color: var(--ink);
+  }
+
+  h3 {
+    font-size: var(--text-h4);
+    font-weight: 600;
+  }
+
+  .audiences li:last-child p {
+    max-width: 60ch;
+  }
+
+  .audiences p {
+    font-size: var(--text-body);
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+</style>

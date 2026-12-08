@@ -1,0 +1,126 @@
+---
+import Logo from "./Logo.astro";
+import { nav } from "../data/site";
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <Logo />
+    <nav aria-label="Main">
+      <ul class="links">
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a href="#donate" class="btn btn-accent donate">Donate</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--paper);
+    box-shadow: 0 4px 18px oklch(0.18 0.005 115 / 0.08);
+    position: relative;
+    z-index: var(--z-header);
+  }
+
+  /* Sticky only where it costs one row; on phones it would eat the screen. */
+  @media (min-width: 720px) {
+    .site-header {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "logo donate"
+      "nav nav";
+    align-items: center;
+    gap: 16px 20px;
+    padding-block: 18px 14px;
+  }
+
+  .bar > :global(.logo) {
+    grid-area: logo;
+  }
+
+  nav {
+    grid-area: nav;
+    /* Let the link row scroll sideways on the narrowest screens instead of wrapping. */
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .links {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: 10px;
+    text-decoration: none;
+    color: var(--text-muted);
+  }
+
+  .links a:hover {
+    color: var(--ink);
+  }
+
+  .donate {
+    grid-area: donate;
+    padding: 12px 24px;
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 399px) {
+    .bar {
+      column-gap: 12px;
+    }
+
+    .links {
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .donate {
+      padding: 10px 16px;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .bar {
+      grid-template-columns: 1fr auto auto;
+      grid-template-areas: "logo nav donate";
+      gap: 30px;
+      padding-block: 22px;
+    }
+
+    nav {
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+    }
+
+    .links {
+      gap: 30px;
+      font-size: var(--text-sm);
+    }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import { mailto, org } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div>
+      <h2 class="label">Get in touch</h2>
+      <address>
+        <a href={mailto()}>{org.email}</a><br />
+        <a href={org.phone.href}>{org.phone.display}</a><br />
+        {org.city}
+      </address>
+    </div>
+    <div>
+      <h2 class="label">Who we are</h2>
+      <p>
+        {
+          org.legal.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))
+        }
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(56px, 6vw, 72px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 44px;
+  }
+
+  h2 {
+    margin-bottom: 16px;
+    letter-spacing: 0.14em;
+  }
+
+  address,
+  p {
+    font-style: normal;
+    font-size: var(--text-body);
+    line-height: 1.9;
+    color: var(--text-muted);
+  }
+
+  a {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+</style>
