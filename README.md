@@ -8,7 +8,7 @@ pnpm install
 pnpm dev        # http://localhost:4321
 pnpm check      # type-check
 pnpm build      # static output in dist/
-SITE_URL=https://example.org pnpm build   # enables canonical, og:url and og:image
+SITE_URL=https://example.org pnpm build   # override the site address (default in astro.config.mjs)
 ```
 
 ## Where things live
