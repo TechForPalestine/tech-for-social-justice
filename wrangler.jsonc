@@ -1,0 +1,9 @@
+// Cloudflare Workers config: serve the static Astro build from dist/.
+// Having this file stops Wrangler's Astro auto-setup, which this static site doesn't need.
+{
+  "name": "tech-for-social-justice",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
